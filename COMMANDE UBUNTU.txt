@@ -1,0 +1,250 @@
+        COMMANDE UBUNTU
+sudo fdisk -l   | tous le detail de partion de disque
+lsblk           |affiche le partion de disque
+cd "Langage C"  |si le dossier est avec espace
+ls              |affiche le contenu de dossier
+cat somme.c     |lire le fichier somme.c
+nano somme.c    |panupiler un fichier
+                |sur nano pour afficher et placer le curseur sur iem ligne 
+                |ctr + shift + -
+                
+ls -l  fichier.c     |    date de derniere enregistrement d'un fichier
+touch fichier.c           |cree un fichier
+
+cp fichier.c copie.c      | dupliquer
+cp fichier.c dossir/      | copier 
+mv ficher.c dossier/      | deplacer
+mv fichier.c nouveu.c     |renommer
+rm fichier.c              |supprime
+more fichier.c 
+find /home -name "*.pdf"            |chercher un fichier .pdf sur /home
+
+
+
+pwd                                  |affiche le chemin 
+free -h                              |voir le ram
+tar -xzf  nom_de_ma fichier tar                     |extraire le fichier tar
+
+mkdir dossier                                       |creer un dossier
+rm  -r dossier                                      |supprimer un dossier 
+sudo chmod -R 777 html/                             | autorisation d'un acces sur un dossier ex: html/     
+sudo du -ah / 2>/dev/null | sort -rh | head -30     |voir le fichier le plus lourd
+
+
+# 1. Nettoyage de base
+sudo apt clean
+sudo apt autoremove --purge
+
+# 2. Nettoyer les logs
+sudo journalctl --vacuum-size=200M
+
+# 3. Voir l'espace libéré
+df -h /
+
+
+/opt/pycharm-2026.1.1/bin/pycharm.sh   |commande pour lance Pycharm
+
+   NOTE
+JDK (Kit de Develloppement Java) : cofre a outils ,contient le copilateur javac
+Intelli++
+J IDEA (l'IDE) :            C'est "votre atelier de développement ultra-équipé". C'est un logiciel qui vous aide à écrire du code plus vite et sans erreur. Il colore la syntaxe, propose des corrections automatiques, permis de naviguer dans vos fichiers, lance la compilation et les tests en un clic, et l'intégration avec des outils comme Maven ou Git.
+        
+        VIM
+      
+       tapez  :help sponsor<Entrée>    pour plus d'informations                 
+~                                                                               
+~      tapez  :q<Entrée>               pour sortir du programme                 
+~      tapez  :help<Entrée>  ou  <F1>  pour accéder à l'aide en ligne           
+~      tapez  :help version9<Entrée>   pour lire les notes de mise à jour    
+
+
+      LES BASES DES AUTORISATIONS LINUX
+       
+2. Exemple concret de décodage
+
+ls -l fichier ou dossier                                                 || voir l autorisation
+
+
+Pour -rwxr-xr-- :
+
+rwx (positions 2-4) = le propriétaire peut : lire, écrire, exécuter
+
+r-x (positions 5-7) = le groupe peut : lire, exécuter (mais pas écrire)
+
+r-- (positions 8-10) = les autres peuvent : lire seulement
+
+La commande chmod (changer les autorisations)
+Méthode 1 : Avec les lettres (simple pour débuter)
+Commande	Explication
+chmod u+x fichier	Ajoute exécution (x) au propriétaire (user)
+chmod g-w fichier	Enlève écriture (w) au groupe (group)
+chmod o+r fichier	Ajoute lecture (r) aux autres (others)
+chmod a+x fichier	Ajoute exécution à tous (all)
+Codes lettres :
+
+u = user (propriétaire)
+
+g = group (groupe)
+
+o = others (autres)
+
+a = all (tous)
+
+Opérateurs :
+
++ = ajouter le droit
+
+- = enlever le droit
+
+= = définir exactement ces droits
+
+Méthode 2 : Avec les chiffres (plus rapide)
+C'est la méthode la plus utilisée. Chaque droit a une valeur :
+
+Droit	Valeur
+r (read)	4
+w (write)	2
+x (execute)	1
+On additionne les valeurs :
+
+Droits	Calcul	Résultat
+rwx	4+2+1	7
+rw-	4+2+0	6
+r-x	4+0+1	5
+r--	4+0+0	4
+---	0+0+0	0
+Syntaxe : chmod XYZ fichier (X=propriétaire, Y=groupe, Z=autres)
+
+Exemples :
+
+Commande	Signification
+chmod 755 fichier	Propriétaire : rwx (7) / Groupe : r-x (5) / Autres : r-x (5)
+chmod 644 fichier	Propriétaire : rw- (6) / Groupe : r-- (4) / Autres : r-- (4)
+chmod 700 fichier	Propriétaire : rwx (7) / Groupe : --- (0) / Autres : --- (0)
+chmod 600 fichier	Propriétaire : rw- (6) / Groupe : --- (0) / Autres : --- (0)
+Exemples pratiques à tester
+Créons un fichier test
+bash
+touch mon_script.sh
+Voir les droits actuels
+bash
+ls -l mon_script.sh
+Résultat probable : -rw-r--r-- (644)
+
+1. Rendre un script exécutable
+bash
+# Méthode lettres
+chmod u+x mon_script.sh
+
+# Méthode chiffres (recommandée)
+chmod 755 mon_script.sh
+2. Protéger un fichier confidentiel
+bash
+# Seul le propriétaire peut lire/écrire
+chmod 600 secret.txt
+3. Donner tous droits à tout le monde (dangereux !)
+bash
+chmod 777 fichier   # À éviter !!
+Autres commandes importantes
+Commande	Utilité
+chown user fichier	Changer le propriétaire
+chown user:group fichier	Changer propriétaire ET groupe
+chgrp group fichier	Changer seulement le groupe
+Exemples :
+
+bash
+sudo chown alice monfichier.txt
+sudo chown alice:users monfichier.txt
+sudo chgrp staff monfichier.txt
+Exercice pratique pour vous
+Sur votre écran Ctrl+Alt+F4 :
+
+Créez un fichier test :
+
+bash
+echo "echo Bonjour" > test.sh
+Essayez de l'exécuter (ça va échouer) :
+
+bash
+./test.sh
+# Résultat : Permission denied
+Rendez-le exécutable :
+
+bash
+chmod 755 test.sh
+Réessayez l'exécution :
+
+bash
+./test.sh
+# Résultat : Bonjour
+Vérifiez les changements :
+
+bash
+ls -l test.sh
+# Résultat : -rwxr-xr-x
+Résumé à retenir
+Ce que vous voulez	Commande
+Rendre exécutable pour tous	chmod 755 fichier
+Document normal (lecture seule pour les autres)	chmod 644 fichier
+Fichier privé (seulement vous)	chmod 600 fichier
+Dossier accessible à tous	chmod 755 dossier
+Règle d'or : Donnez le minimum de droits nécessaires au bon fonctionnement.
+
+Vous voulez que je vous explique un cas particulier ou que je vous donne plus d'exemples ?
+
+sudo chown alice monfichier.txt
+sudo chown alice:users monfichier.txt
+sudo chgrp staff monfichier.txt
+
+comment utiliser ca
+Check network and retry.
+
+
+================= CREER UN FICHIER COMMANDE EXECUTABLE PARTOUS =====
+
+# 1. Créer le répertoire bin si inexistant
+mkdir -p ~/bin
+
+# 2. Copier ou déplacer votre exécutable
+cp ./catless ~/bin/catless
+
+# 3. Rendre exécutable (si ce n'est pas déjà fait)
+chmod +x ~/bin/catless
+
+# 4. Ajouter au PATH de façon permanente
+echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+
+# 5. Vérifier
+which catless  # Devrait afficher ~/bin/catless
+catless --help # Test
+ 
+ Astuce : Pour voir tous les répertoires où votre shell cherche les commandes :
+
+echo $PATH
+
+
+     Verification 
+# Vérifier que le fichier est bien copié
+ls -la ~/bin/catless
+
+# Vérifier que ~/bin est dans le PATH
+echo $PATH | grep bin
+
+# Si ~/bin n'est pas dans le PATH, l'ajouter
+echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+
+# Tester la commande
+catless --help  # ou catless fichier.txt
+~                               
+
+
+Pour désactiver la mise en veille,
+sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+
+Cette commande rendra ces services inactifs ("masked").
+
+Pour réactiver la mise en veille, utilisez la commande inverse:
+
+sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target
